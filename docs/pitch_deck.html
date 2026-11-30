@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Aarogya Voice — Pitch Deck</title>
+  <style>
+    @page {
+      size: 13.333in 7.5in;
+      margin: 0;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Telugu', 'Noto Sans Devanagari', sans-serif;
+      color: #0f172a;
+      background: #ffffff;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .slide {
+      width: 13.333in;
+      height: 7.5in;
+      padding: 0.55in 0.65in;
+      page-break-after: always;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #f8fafc;
+      overflow: hidden;
+    }
+    .slide:last-child {
+      page-break-after: auto;
+    }
+    .slide-cover {
+      background: linear-gradient(135deg, #0f766e 0%, #115e59 60%, #134e4a 100%);
+      color: #ffffff;
+    }
+    .top-tag {
+      display: inline-block;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #0f766e;
+      background: #ccfbf1;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .slide-cover .top-tag {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ccfbf1;
+    }
+    h1 {
+      margin: 0 0 14px 0;
+      font-size: 54px;
+      line-height: 1.1;
+      font-weight: 800;
+    }
+    h2 {
+      margin: 0 0 16px 0;
+      font-size: 34px;
+      line-height: 1.18;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .subtitle {
+      font-size: 24px;
+      line-height: 1.4;
+      color: #ccfbf1;
+      max-width: 9.5in;
+      margin: 0 0 28px 0;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .card {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 20px 22px;
+    }
+    .card-teal {
+      background: #f0fdfa;
+      border-color: #5eead4;
+    }
+    .card-amber {
+      background: #fffbeb;
+      border-color: #fcd34d;
+    }
+    .card h3 {
+      margin: 0 0 10px 0;
+      font-size: 20px;
+      color: #0f766e;
+    }
+    .card-amber h3 {
+      color: #92400e;
+    }
+    .card p, .card li {
+      font-size: 16px;
+      line-height: 1.45;
+      color: #334155;
+      margin: 0 0 6px 0;
+    }
+    ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+    .metric-box {
+      background: #ffffff;
+      border: 2px solid #0f766e;
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+    }
+    .metric-num {
+      font-size: 42px;
+      font-weight: 900;
+      color: #0f766e;
+      margin: 0 0 6px 0;
+    }
+    .metric-label {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0 0 6px 0;
+    }
+    .metric-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      background: #fef3c7;
+      color: #92400e;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .flow-step {
+      background: #ffffff;
+      border: 1.5px solid #99f6e4;
+      border-top: 5px solid #0f766e;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .flow-step strong {
+      display: block;
+      font-size: 15px;
+      color: #0f766e;
+      margin-bottom: 6px;
+    }
+    .flow-step p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.4;
+      color: #334155;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid #cbd5e1;
+    }
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 15px;
+      line-height: 1.4;
+    }
+    th {
+      background: #0f766e;
+      color: #ffffff;
+      font-weight: 700;
+    }
+    .cover-pills {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .cover-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 12px;
+      padding: 14px 20px;
+      font-size: 17px;
+      font-weight: 700;
+    }
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: #64748b;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 10px;
+    }
+    .slide-cover .slide-footer {
+      color: #99f6e4;
+      border-top-color: rgba(255, 255, 255, 0.2);
+    }
+  </style>
+</head>
+<body>
+  <!-- SLIDE 1: COVER -->
+  <section class="slide slide-cover">
+    <div>
+      <span class="top-tag">Build for Bharat — Round 2 | Healthcare Access</span>
+      <h1>Aarogya Voice</h1>
+      <p class="subtitle">
+        A Voice-First Hospital Assistance System enabling Telugu, Hindi, and English patients to access routine hospital services without typing, complex forms, or queue confusion.
+      </p>
+      <div class="cover-pills">
+        <div class="cover-pill">Languages: Telugu · Hindi · English</div>
+        <div class="cover-pill">Primary Interaction: Voice-First + Spoken Replies</div>
+        <div class="cover-pill">Proposed Pilot Target: 5,000 Patients (2–3 Hospitals)</div>
+        <div class="cover-pill">Prototype Scope: Working Demo (Sample Data Only)</div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Aarogya Voice — Healthcare Access Prototype</span>
+      <span>Slide 1 / 7</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: PROBLEM & INTENDED USERS -->
+  <section class="slide">
+    <div>
+      <span class="top-tag">Problem &amp; Intended Users</span>
+      <h2>Why Routine Hospital Visits Are Hard for Millions of Patients</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Core Hospital Access Friction</h3>
+          <ul>
+            <li><strong>Long Queue Bottlenecks:</strong> Patients wait in multiple counters just to ask basic questions or book routine OPD slots.</li>
+            <li><strong>Complex Forms &amp; Multi-Screen Apps:</strong> Existing digital portals assume fluent English, typing speed, and form literacy.</li>
+            <li><strong>Language Barriers:</strong> Regional-language speakers struggle when signage, slips, and helpdesks operate in unfamiliar terms.</li>
+            <li><strong>Department Confusion:</strong> Visitors frequently stand in the wrong queue because they do not know department floors or doctor arrival hours.</li>
+          </ul>
+        </div>
+        <div class="card card-teal">
+          <h3>Who Aarogya Voice Is Built For</h3>
+          <ul>
+            <li><strong>Elderly Patients:</strong> Need large controls, calm spoken guidance, and zero typing burden.</li>
+            <li><strong>Rural &amp; First-Time Hospital Visitors:</strong> Unfamiliar with hospital blocks, timings, and registration steps.</li>
+            <li><strong>Limited Digital Literacy Users:</strong> Comfortable speaking naturally, even if navigating forms is intimidating.</li>
+            <li><strong>Reading or Typing Difficulty:</strong> Voice-first interaction with spoken read-back and simple visual confirmation.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Aarogya Voice — Healthcare Access Prototype</span>
+      <span>Slide 2 / 7</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: SOLUTION & WORKING PROTOTYPE FLOW -->
+  <section class="slide">
+    <div>
+      <span class="top-tag">Solution &amp; End-to-End Prototype</span>
+      <h2>One Complete Voice-First Core Flow (Telugu, Hindi &amp; English)</h2>
+      <div class="flow-steps">
+        <div class="flow-step">
+          <strong>1. Welcome &amp; Request</strong>
+          <p>Prominent microphone button greets the patient and understands natural intent like "Book an appointment with a general physician."</p>
+        </div>
+        <div class="flow-step">
+          <strong>2. One Detail Per Turn</strong>
+          <p>Asks for patient name, preferred department, and preferred date one step at a time, supporting Repeat &amp; Speak Again.</p>
+        </div>
+        <div class="flow-step">
+          <strong>3. Sample Slots &amp; Review</strong>
+          <p>Reads sample slots (10:00 AM, 11:30 AM, 2:00 PM), reads back all details, and confirms only on explicit "Yes" (or edits any field on "No").</p>
+        </div>
+        <div class="flow-step">
+          <strong>4. Demo Card, Q&amp;A &amp; Reminder</strong>
+          <p>Displays a DEMO BOOKING card + simulated reminder preview, and answers department location, hospital timing, and doctor arrival questions.</p>
+        </div>
+      </div>
+      <div class="grid-3" style="margin-top: 18px;">
+        <div class="card card-teal">
+          <h3>Mixed-Language Support</h3>
+          <p>Best-effort parsing for English, Hindi, Telugu, and everyday mixed inputs (Hinglish/Tenglish like <em>"repu"</em>, <em>"kal"</em>, <em>"avunu"</em>).</p>
+        </div>
+        <div class="card card-teal">
+          <h3>Error &amp; Noise Recovery</h3>
+          <p>Live transcript, low-confidence <em>"Did I understand correctly?"</em> check, background-noise prompt, and no-response gentle retry.</p>
+        </div>
+        <div class="card card-teal">
+          <h3>Accessible Fallback</h3>
+          <p>Typed input fallback and large quick-tap buttons ensure the flow still completes when speech recognition is unavailable.</p>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Aarogya Voice — Healthcare Access Prototype</span>
+      <span>Slide 3 / 7</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: PROPOSED PILOT & EVALUATION TARGETS -->
+  <section class="slide">
+    <div>
+      <span class="top-tag">Users, Proposed Pilot &amp; Measurable Targets</span>
+      <h2>Proposed Pilot Plan &amp; Target Metrics (Not Achieved Outcomes)</h2>
+      <div class="grid-4" style="margin-bottom: 20px;">
+        <div class="metric-box">
+          <p class="metric-num">5,000</p>
+          <p class="metric-label">Patients across 2–3 hospitals in India</p>
+          <span class="metric-tag">PROPOSED PILOT TARGET</span>
+        </div>
+        <div class="metric-box">
+          <p class="metric-num">&ge; 85%</p>
+          <p class="metric-label">Successful appointment booking completion</p>
+          <span class="metric-tag">PROPOSED TARGET (&ge;100 TEST USERS)</span>
+        </div>
+        <div class="metric-box">
+          <p class="metric-num">&ge; 30%</p>
+          <p class="metric-label">Reduction in average booking time</p>
+          <span class="metric-tag">PROPOSED TARGET (&ge;100 TEST USERS)</span>
+        </div>
+        <div class="metric-box">
+          <p class="metric-num">&ge; 80%</p>
+          <p class="metric-label">Test users rating app easy to use</p>
+          <span class="metric-tag">PROPOSED TARGET (&ge;100 TEST USERS)</span>
+        </div>
+      </div>
+      <div class="card card-amber">
+        <h3>Proposed Evaluation Protocol (Minimum 100 Test Patients)</h3>
+        <ul>
+          <li>Measure <strong>task completion rate</strong>, <strong>voice recognition success</strong> across Telugu/Hindi/English accents, <strong>time-to-book</strong> vs. counter baseline, and <strong>patient ease-of-use feedback</strong>.</li>
+          <li><strong>Transparency Note:</strong> All numbers above are proposed pilot goals for post-hackathon field validation, not existing user counts or achieved outcomes.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Aarogya Voice — Healthcare Access Prototype</span>
+      <span>Slide 4 / 7</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: VOICE STACK, COST RISKS & FALLBACK PLAN -->
+  <section class="slide">
+    <div>
+      <span class="top-tag">Architecture, Cost Risks &amp; Fallback Plan</span>
+      <h2>Voice Tools Used, Failure Risks &amp; Practical Mitigations</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Layer / Tool Used</th>
+            <th>Role in Prototype</th>
+            <th>What Could Make It Costly or Unavailable</th>
+            <th>Fallback &amp; Mitigation Plan</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Browser Web Speech API</strong><br/>(<code>SpeechRecognition</code> &amp; <code>speechSynthesis</code>)</td>
+            <td>Zero-cost voice capture &amp; spoken output in <code>en-IN</code>, <code>hi-IN</code>, <code>te-IN</code>.</td>
+            <td>Depends on Chrome/Edge, mic permissions, OS language voice packs, and browser internet access for STT.</td>
+            <td>Typed input bar, large quick-tap slot/department buttons, clear offline/permission alert + Retry, and on-screen text prompts.</td>
+          </tr>
+          <tr>
+            <td><strong>Local Node.js NLU &amp; State Machine</strong><br/>(Zero external LLM/API keys)</td>
+            <td>Stateless intent detection, multilingual entity parsing, slot filling, and Q&amp;A.</td>
+            <td>No cloud API bill in prototype; scaling noisy OPD accents beyond rule/phonetic NLU may need dedicated ASR models.</td>
+            <td>Show live transcript, repeat back details, trigger <em>"Did I understand correctly?"</em> on low confidence, and allow field-level correction.</td>
+          </tr>
+          <tr>
+            <td><strong>Future Pilot ASR/TTS Scale-Up</strong></td>
+            <td>Optional upgrade for noisy hospital kiosks if browser STT drops accuracy.</td>
+            <td>Commercial cloud speech APIs incur per-minute costs across 5,000+ patients.</td>
+            <td>Self-host open-weight regional ASR/TTS (e.g., Whisper / Indic models) behind the same stateless API interface inside hospital LAN/Docker.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="slide-footer">
+      <span>Aarogya Voice — Healthcare Access Prototype</span>
+      <span>Slide 5 / 7</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: REACHING FIRST USERS & GROWTH -->
+  <section class="slide">
+    <div>
+      <span class="top-tag">Go-To-Market &amp; Adoption</span>
+      <h2>How We Reach First Users and Grow Safely</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>1. Hospital Partners (2–3 Sites)</h3>
+          <p>Start with 2–3 high-footfall outpatient clinics or community hospitals seeking to reduce registration desk congestion and multilingual queue confusion.</p>
+        </div>
+        <div class="card card-teal">
+          <h3>2. Patient-Assistance Staff</h3>
+          <p>Equip hospital helpdesk volunteers and patient-assistance staff with tablet kiosks so elderly and first-time patients get warm human-assisted onboarding on their first visit.</p>
+        </div>
+        <div class="card">
+          <h3>3. Low-Friction Expansion</h3>
+          <p>Add QR access posters in waiting areas once &ge;100 test patients validate voice clarity and completion targets; expand language packs and hospital directory configs via JSON.</p>
+        </div>
+      </div>
+      <div class="card" style="margin-top: 18px;">
+        <h3>Why Assisted Kiosks + Staff Partnership Matters</h3>
+        <p>First-time and elderly patients often hesitate to speak to an unfamiliar screen alone. Placing Aarogya Voice right next to hospital helpdesk staff turns a 3-minute queue interaction into an independent, repeatable habit on future visits.</p>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Aarogya Voice — Healthcare Access Prototype</span>
+      <span>Slide 6 / 7</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: SAFETY, PRIVACY & SCOPE -->
+  <section class="slide">
+    <div>
+      <span class="top-tag">Safety, Privacy &amp; Prototype Boundaries</span>
+      <h2>Built Responsibly for Healthcare Access</h2>
+      <div class="grid-2">
+        <div class="card card-teal">
+          <h3>Patient Privacy &amp; Data Protection</h3>
+          <ul>
+            <li><strong>Temporary Browser Memory Only:</strong> Demo appointment details stay strictly in temporary browser memory and clear on Cancel or page refresh.</li>
+            <li><strong>Zero Server Database or Secrets:</strong> Stateless Node.js backend stores no patient records and requires no API keys or <code>.env</code> secrets.</li>
+            <li><strong>Clear Demo Labeling:</strong> Confirmation cards, <code>DEMO-AV-XXXX</code> IDs, and simulated reminders explicitly state no real booking or SMS was sent.</li>
+          </ul>
+        </div>
+        <div class="card card-amber">
+          <h3>Clinical Safety &amp; Honest Scope</h3>
+          <ul>
+            <li><strong>No Diagnosis, Triage, or Medical Advice:</strong> Built-in safety guardrail declines symptom/medicine queries and directs urgent cases to hospital emergency care.</li>
+            <li><strong>Fictional Sample Data Only:</strong> Hospital hours, doctor arrival times, room directions, and slots are sample demo data; real timings must be confirmed with the hospital.</li>
+            <li><strong>One-Command Docker Ready:</strong> Runs locally at port 3000 via <code>docker compose up --build</code>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Aarogya Voice — Healthcare Access Prototype</span>
+      <span>Slide 7 / 7</span>
+    </div>
+  </section>
+</body>
+</html>
