@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aarogya Voice — Voice-First Hospital Assistance System</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header & Language Bar -->
+    <header class="top-bar">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="32" height="32" fill="none">
+            <rect width="36" height="36" rx="10" fill="#0F766E" />
+            <path d="M18 8v20M8 18h20" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" />
+            <circle cx="18" cy="18" r="13" stroke="#99F6E4" stroke-width="1.5" stroke-dasharray="3 3" />
+          </svg>
+        </div>
+        <div>
+          <h1 id="app-title" class="brand-title">Aarogya Voice</h1>
+          <p id="app-subtitle" class="brand-subtitle">Voice-First Hospital Assistance Prototype</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <span id="demo-badge" class="demo-pill">DEMO PROTOTYPE — Sample Data Only</span>
+
+        <div class="lang-switcher" role="group" aria-label="Language selection">
+          <button type="button" class="lang-btn active" data-lang="en">English</button>
+          <button type="button" class="lang-btn" data-lang="hi">हिन्दी</button>
+          <button type="button" class="lang-btn" data-lang="te">తెలుగు</button>
+        </div>
+
+        <button type="button" id="voice-toggle-btn" class="voice-toggle-btn" aria-pressed="true">
+          Voice Output: ON
+        </button>
+      </div>
+    </header>
+
+    <!-- Warning / Alert Banner (speech unsupported, mic error, autoplay hint) -->
+    <div id="alert-banner" class="alert-banner hidden" role="status" aria-live="polite">
+      <span id="alert-text"></span>
+      <button type="button" id="alert-retry-btn" class="alert-action-btn hidden">Retry Voice</button>
+    </div>
+
+    <!-- Step Progress Strip -->
+    <nav class="step-strip" aria-label="Booking progress">
+      <ol id="step-list" class="step-list"></ol>
+    </nav>
+
+    <!-- Main Two-Column Responsive Stage -->
+    <main class="main-grid">
+      <!-- Left / Primary Voice-First Interaction Stage -->
+      <section class="voice-stage card" aria-label="Voice Assistant">
+        <div class="assistant-bubble" aria-live="polite">
+          <div class="assistant-header">
+            <span id="assistant-label" class="assistant-tag">Aarogya Assistant</span>
+            <span id="speech-state-pill" class="state-pill">Ready</span>
+          </div>
+          <p id="assistant-reply" class="assistant-text">
+            Welcome to Aarogya Voice. How can I help you today?
+          </p>
+        </div>
+
+        <!-- Prominent Microphone Hero Button -->
+        <div class="mic-stage">
+          <button
+            type="button"
+            id="mic-btn"
+            class="mic-btn"
+            aria-label="Tap Microphone to Speak"
+          >
+            <span class="mic-ring" aria-hidden="true"></span>
+            <svg class="mic-icon" viewBox="0 0 24 24" width="42" height="42" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+              <line x1="12" y1="19" x2="12" y2="22" />
+              <line x1="8" y1="22" x2="16" y2="22" />
+            </svg>
+          </button>
+          <p id="mic-status-label" class="mic-status-label">Tap Microphone to Speak</p>
+        </div>
+
+        <!-- Required Voice Controls: Repeat, Speak Again, Cancel -->
+        <div class="action-controls" role="group" aria-label="Voice controls">
+          <button type="button" id="repeat-btn" class="ctrl-btn ctrl-secondary">
+            Repeat
+          </button>
+          <button type="button" id="speak-again-btn" class="ctrl-btn ctrl-primary">
+            Speak Again
+          </button>
+          <button type="button" id="cancel-btn" class="ctrl-btn ctrl-danger">
+            Cancel
+          </button>
+        </div>
+
+        <!-- Live Transcript Display -->
+        <div class="transcript-box" aria-live="polite">
+          <div class="transcript-header">
+            <span id="transcript-label" class="transcript-label">Live Transcript (What we heard)</span>
+            <span id="confidence-badge" class="confidence-badge hidden"></span>
+          </div>
+          <p id="live-transcript" class="transcript-text placeholder">
+            Your spoken words will appear here...
+          </p>
+        </div>
+
+        <!-- Contextual Quick Choices (Slots / Yes-No / Departments) -->
+        <div id="quick-choices" class="quick-choices hidden" aria-label="Quick voice alternatives"></div>
+
+        <!-- Typed Input Fallback -->
+        <form id="text-fallback-form" class="fallback-form">
+          <label for="text-input" class="sr-only">Typed input fallback</label>
+          <input
+            type="text"
+            id="text-input"
+            class="text-input"
+            placeholder="Or type your reply or question here..."
+            autocomplete="off"
+          />
+          <button type="submit" id="send-btn" class="send-btn">Send</button>
+        </form>
+
+        <!-- Sample Voice & Difficult Scenario Quick Triggers -->
+        <details class="sample-drawer">
+          <summary id="sample-prompts-title" class="sample-summary">
+            Quick Try &amp; Difficult Scenario Tests
+          </summary>
+          <div class="sample-grid">
+            <button type="button" class="sample-chip" data-utterance="I want to book an appointment with a general physician.">
+              "I want to book an appointment with a general physician."
+            </button>
+            <button type="button" class="sample-chip" data-utterance="Where is the cardiology department?">
+              "Where is the cardiology department?"
+            </button>
+            <button type="button" class="sample-chip" data-utterance="What are the hospital timings?">
+              "What are the hospital timings?"
+            </button>
+            <button type="button" class="sample-chip" data-utterance="What time does the doctor arrive?">
+              "What time does the doctor arrive?"
+            </button>
+            <button type="button" class="sample-chip" data-utterance="నాకు జనరల్ ఫిజీషియన్ అపాయింట్‌మెంట్ కావాలి" data-chip-lang="te">
+              Telugu: "నాకు జనరల్ ఫిజీషియన్ అపాయింట్‌మెంట్ కావాలి"
+            </button>
+            <button type="button" class="sample-chip" data-utterance="मुझे जनरल फिजिशियन से अपॉइंटमेंट बुक करना है" data-chip-lang="hi">
+              Hindi: "मुझे जनरल फिजिशियन से अपॉइंटमेंट बुक करना है"
+            </button>
+            <button type="button" class="sample-chip scenario-chip" data-scenario="misheard">
+              Test Misheard Input ("Did I understand correctly?")
+            </button>
+            <button type="button" class="sample-chip scenario-chip" data-scenario="noise">
+              Test Background Noise
+            </button>
+            <button type="button" class="sample-chip scenario-chip" data-scenario="no_response">
+              Test No Response
+            </button>
+            <button type="button" class="sample-chip scenario-chip" data-scenario="medical_guard">
+              Test Medical Advice Guardrail
+            </button>
+          </div>
+        </details>
+      </section>
+
+      <!-- Right / Secondary Summary, Demo Confirmation & Hospital Guide -->
+      <aside class="side-panel">
+        <!-- Demo Booking Confirmation Card (visible once confirmed) -->
+        <section id="booking-confirm-card" class="card confirm-card hidden" aria-live="polite">
+          <div id="confirm-card-badge" class="demo-confirm-banner">
+            DEMO BOOKING — NOT A REAL HOSPITAL APPOINTMENT
+          </div>
+          <h2 id="confirm-card-title" class="card-title">Demo Appointment Confirmed</h2>
+
+          <div class="ref-box">
+            <span id="ref-label" class="ref-label">Demo Reference Number</span>
+            <strong id="booking-ref" class="ref-number">DEMO-AV-0000</strong>
+          </div>
+
+          <dl id="confirmed-details" class="details-list"></dl>
+
+          <!-- Simulated Reminder Panel -->
+          <div class="reminder-box">
+            <div class="reminder-header">
+              <strong id="reminder-title">Simulated Reminder (Demo Only)</strong>
+              <span class="sim-tag">SIMULATED</span>
+            </div>
+            <p id="reminder-text" class="reminder-text"></p>
+            <p id="reminder-notice" class="reminder-notice">
+              Simulated preview only. No SMS, WhatsApp, or hospital notification is sent.
+            </p>
+            <button type="button" id="play-reminder-btn" class="ctrl-btn ctrl-secondary full-width">
+              Play Spoken Reminder
+            </button>
+          </div>
+
+          <button type="button" id="new-booking-btn" class="ctrl-btn ctrl-primary full-width">
+            Start New Demo Request
+          </button>
+        </section>
+
+        <!-- Live Temporary Appointment Summary -->
+        <section id="summary-card" class="card summary-card">
+          <h2 id="summary-title" class="card-title">Temporary Appointment Summary</h2>
+          <p id="summary-note" class="muted-note">
+            Stored in temporary browser memory only. Never sent to a real hospital.
+          </p>
+
+          <div class="summary-rows">
+            <div class="summary-row">
+              <div>
+                <span id="lbl-name" class="field-label">Patient Name</span>
+                <strong id="val-name" class="field-value empty">Not provided yet</strong>
+              </div>
+              <button type="button" class="edit-btn hidden" data-edit="name">Change</button>
+            </div>
+
+            <div class="summary-row">
+              <div>
+                <span id="lbl-dept" class="field-label">Department</span>
+                <strong id="val-dept" class="field-value empty">Not provided yet</strong>
+              </div>
+              <button type="button" class="edit-btn hidden" data-edit="department">Change</button>
+            </div>
+
+            <div class="summary-row">
+              <div>
+                <span id="lbl-date" class="field-label">Preferred Date</span>
+                <strong id="val-date" class="field-value empty">Not provided yet</strong>
+              </div>
+              <button type="button" class="edit-btn hidden" data-edit="date">Change</button>
+            </div>
+
+            <div class="summary-row">
+              <div>
+                <span id="lbl-slot" class="field-label">Time Slot</span>
+                <strong id="val-slot" class="field-value empty">Not provided yet</strong>
+              </div>
+              <button type="button" class="edit-btn hidden" data-edit="slot">Change</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Hospital Information & Directions Card -->
+        <section id="info-card" class="card info-card">
+          <div class="info-header">
+            <h2 id="info-title" class="card-title">Hospital Information &amp; Directions</h2>
+            <button type="button" id="sample-guide-btn" class="link-btn">Sample Hospital Guide</button>
+          </div>
+          <div id="info-body" class="info-body">
+            <p class="muted-note" id="info-placeholder">
+              Ask about any department location, hospital OPD timings, or sample doctor arrival time.
+            </p>
+          </div>
+          <div id="sample-guide-panel" class="guide-panel hidden"></div>
+        </section>
+      </aside>
+    </main>
+
+    <!-- Footer Disclaimer -->
+    <footer class="footer">
+      <p id="privacy-footer">
+        Demo Only: Temporary browser memory only. No real hospital connection, no patient data stored, and no medical diagnosis or advice is provided.
+      </p>
+    </footer>
+  </div>
+
+  <script src="/i18n.js"></script>
+  <script src="/speech.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
