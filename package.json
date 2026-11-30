@@ -1,0 +1,23 @@
+{
+  "name": "aarogya-voice",
+  "version": "1.0.0",
+  "description": "Aarogya Voice — Voice-First Hospital Assistance System prototype for Build for Bharat Round 2 (Healthcare access)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "keywords": [
+    "healthcare",
+    "voice-first",
+    "accessibility",
+    "telugu",
+    "hindi",
+    "english",
+    "hospital-assistance"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
